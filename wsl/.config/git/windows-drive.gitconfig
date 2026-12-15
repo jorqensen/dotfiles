@@ -1,0 +1,5 @@
+# WSL only: ~/.config/git/windows-drive.gitconfig
+# Applied to repos under /mnt/ (see ~/.config/git/config.local).
+
+[core]
+	fileMode = false

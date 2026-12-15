@@ -1,0 +1,6 @@
+# WSL only: ~/.config/git/config.local
+
+# Repos on the Windows drive (/mnt/c/...): NTFS has no executable bit, so WSL
+# reports every file as mode-changed. Ignore file modes there only.
+[includeIf "gitdir:/mnt/"]
+	path = ~/.config/git/windows-drive.gitconfig

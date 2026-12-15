@@ -1,0 +1,54 @@
+# Shared Git config: ~/.config/git/config, identical on WSL and Windows.
+# Machine-specific settings go in ~/.config/git/config.local (included at the end).
+
+[init]
+	defaultBranch = main
+
+[user]
+	name = Mathias Jørgensen
+	email = mathias@jorqensen.dev
+	signingkey = ~/.ssh/jorqensen.pub
+
+# Sign commits and tags with the SSH key above.
+[gpg]
+	format = ssh
+[gpg "ssh"]
+	allowedSignersFile = ~/.ssh/allowed_signers
+[commit]
+	gpgsign = true
+[tag]
+	gpgsign = true
+	sort = version:refname
+
+[pull]
+	rebase = true
+[push]
+	autoSetupRemote = true
+	followTags = true
+[fetch]
+	prune = true
+	pruneTags = true
+[rebase]
+	autoSquash = true
+	autoStash = true
+	updateRefs = true
+[merge]
+	conflictstyle = zdiff3
+[diff]
+	algorithm = histogram
+	colorMoved = plain
+	mnemonicPrefix = true
+[rerere]
+	enabled = true
+	autoupdate = true
+
+[branch]
+	sort = -committerdate
+[column]
+	ui = auto
+[help]
+	autocorrect = prompt
+
+# Per-machine overrides. Keep this last so it wins; a missing file is ignored.
+[include]
+	path = ~/.config/git/config.local

@@ -1,0 +1,7 @@
+# Windows only: %USERPROFILE%\.config\git\config.local
+
+[core]
+	# The Git for Windows installer sets autocrlf=true system-wide, which rewrites
+	# line endings on checkout. Keep files byte-for-byte (same as WSL); each repo's
+	# .gitattributes decides line endings.
+	autocrlf = false

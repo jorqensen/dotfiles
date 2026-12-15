@@ -1,0 +1,9 @@
+# Global ignore: ~/.config/git/ignore on both systems (Git's default location).
+
+# Claude Code per-user settings
+**/.claude/settings.local.json
+
+# OS clutter
+Thumbs.db
+desktop.ini
+.DS_Store
