@@ -1,0 +1,157 @@
+"$schema" = 'https://starship.rs/config-schema.json'
+
+# ── Fjord ─────────────────────────────────────────────────────────────────────
+#   macos · kasper · ~/c/p/starship · main *?⇡1 · 4s
+#   $
+#
+# Info on top, typing below: the input always starts in the same column, no
+# matter how long the info line gets.
+#
+# No icons, no Nerd Font needed. Each piece is split off by a grey
+# "·" and only appears when it has something to say. Every color sits at
+# ~3.5–5:1 contrast on white, cream, dark grey AND black, so it reads the same
+# in light and dark mode.
+#
+# Want a different divider? Search and replace "[ · ](fog)" with e.g.
+# "[ / ](fog)", "[ | ](fog)" or "[ :: ](fog)".
+# ──────────────────────────────────────────────────────────────────────────────
+
+add_newline = true
+palette = "fjord"
+continuation_prompt = "[∙ ](fog)"
+
+format = """
+$os\
+$username\
+$hostname\
+$directory\
+$git_branch\
+$git_state\
+$git_status\
+$docker_context\
+$cmd_duration\
+$jobs\
+$line_break\
+$character"""
+
+[palettes.fjord]
+fjord   = "#3b82b0"   # deep water blue: path, prompt
+heather = "#9468b8"   # muted purple: you
+moss    = "#43904a"   # green: git branch, vi mode
+ember   = "#d4553a"   # warm red: errors, root
+amber   = "#ad7a10"   # ochre: dirty git, slow commands
+fog     = "#7c8190"   # grey: OS, dividers, quiet info
+
+# Alternative: hand colors over to your terminal theme. If your terminal swaps
+# its own light/dark theme, this follows it exactly. Set palette = "terminal".
+[palettes.terminal]
+fjord   = "blue"
+heather = "purple"
+moss    = "green"
+ember   = "red"
+amber   = "yellow"
+fog     = "bright-black"
+
+# ── Who and where ────────────────────────────────────────────────────────────
+# OS as a plain lowercase word
+[os]
+disabled = false
+style = "fog"
+format = "[$symbol]($style)"
+
+[os.symbols]
+Macos            = "macos"
+Linux            = "linux"
+Windows          = "windows"
+Arch             = "arch"
+Debian           = "debian"
+Fedora           = "fedora"
+Ubuntu           = "ubuntu"
+NixOS            = "nixos"
+Mint             = "mint"
+Manjaro          = "manjaro"
+Alpine           = "alpine"
+Pop              = "pop"
+EndeavourOS      = "endeavour"
+Raspbian         = "raspbian"
+Gentoo           = "gentoo"
+openSUSE         = "opensuse"
+CentOS           = "centos"
+RedHatEnterprise = "rhel"
+FreeBSD          = "freebsd"
+
+[username]
+show_always = true
+style_user = "bold heather"
+style_root = "bold ember"
+format = "[ · ](fog)[$user]($style)"
+
+# Only over SSH, glued to the user: kasper@prod
+[hostname]
+ssh_symbol = ""
+style = "heather"
+format = "[@$hostname]($style)"
+
+# ── Fish-style path: /home/me/code/projects/starship → ~/c/p/starship ────────
+[directory]
+style = "bold fjord"
+truncation_length = 1           # only the current dir is shown in full...
+fish_style_pwd_dir_length = 1   # ...every parent shrinks to one letter
+truncate_to_repo = false        # keep the full ~/… path even inside a repo
+truncation_symbol = ""
+read_only = " ◌"
+read_only_style = "ember"
+format = "[ · ](fog)[$path]($style)[$read_only]($read_only_style)"
+
+# ── Git: branch, then state as single glyphs right next to it ────────────────
+[git_branch]
+symbol = ""
+style = "moss"
+truncation_length = 24
+truncation_symbol = "…"
+format = "[ · ](fog)[$branch]($style)"
+
+[git_state]
+style = "bold amber"
+format = "[ $state( $progress_current/$progress_total)]($style)"
+
+[git_status]
+style = "amber"
+format = "( [$all_status$ahead_behind]($style))"
+conflicted = "="
+untracked = "?"
+modified = "*"
+staged = "+"
+renamed = "»"
+deleted = "×"
+stashed = "≡"
+ahead = "⇡${count}"
+behind = "⇣${count}"
+diverged = "⇡${ahead_count}⇣${behind_count}"
+up_to_date = ""
+
+# Only when you're on a non-default Docker context
+[docker_context]
+symbol = "docker "
+style = "fjord"
+format = "[ · ](fog)[$symbol$context]($style)"
+
+# ── Extras that only show when they matter ───────────────────────────────────
+[cmd_duration]
+min_time = 2_000
+style = "amber"
+format = "[ · ](fog)[$duration]($style)"
+
+[jobs]
+symbol = "✦"
+style = "fog"
+format = "[ · ](fog)[$symbol$number]($style)"
+
+# ── Second line: red $ after a failed command ──────────────────────────
+[character]
+format = "$symbol "
+success_symbol = '[\$](bold fjord)'
+error_symbol = '[\$](bold ember)'
+vimcmd_symbol = '[:](bold moss)'
+vimcmd_visual_symbol = '[:](bold heather)'
+vimcmd_replace_symbol = '[:](bold amber)'
