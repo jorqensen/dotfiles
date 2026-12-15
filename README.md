@@ -39,7 +39,7 @@ Run `.\sync.ps1 <command>` on Windows and `./sync.sh <command>` in WSL or Linux.
 
 | Command | What it does |
 | --- | --- |
-| `status` (default) | Shows which layers this machine uses and whether each file is the `same`, `differs` or is `missing` here. |
+| `status` (default) | Shows which layers this machine uses and whether each file is the `same`, `differs` or is `missing` here. Layers shown dimmed have no folder yet. |
 | `diff [path…]` | Shows what differs between this machine and the repo. Lines marked `+` are what this machine has. |
 | `pull [path…]` | Copies files from the repo onto this machine. |
 | `collect [path…]` | Copies this machine's files back into the repo, into the layer they came from. |
