@@ -76,9 +76,11 @@ Two common tasks:
    ```sh
    claude plugin marketplace add jorqensen/skills
    claude plugin marketplace add blader/humanizer
+   claude plugin marketplace add kaankiziltug/logo-design-skill
    claude plugin install conventional-commits@jorqensen-skills
    claude plugin install frontend-design@anthropic-plugin-directory
    claude plugin install humanizer@humanizer
+   claude plugin install logo-design@logo-design-skill
    ./sync.sh pull .claude/settings.json   # Windows: .\sync.ps1 pull .claude/settings.json
    ```
 5. Check that it works. `ssh -T git@github.com` should greet you by username. Make a test

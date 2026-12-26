@@ -1,20 +1,13 @@
 {
-  "model": "opus",
-  "effortLevel": "medium",
-  "modelSettings": {
-    "claude-opus-5-5": {
-      "autoCompactWindow": "auto"
-    }
-  },
-  "theme": "auto",
-  "plansDirectory": "./.claude/plans",
   "syncClaudeAiSkills": false,
   "syncClaudeAiPlugins": false,
+  "model": "opus",
   "disableClaudeAiConnectors": true,
   "enabledPlugins": {
     "conventional-commits@jorqensen-skills": true,
     "frontend-design@anthropic-plugin-directory": true,
-    "humanizer@humanizer": true
+    "humanizer@humanizer": true,
+    "logo-design@logo-design-skill": true
   },
   "extraKnownMarketplaces": {
     "jorqensen-skills": {
@@ -30,6 +23,20 @@
         "repo": "blader/humanizer"
       },
       "autoUpdate": true
+    },
+    "logo-design-skill": {
+      "source": {
+        "source": "github",
+        "repo": "kaankiziltug/logo-design-skill"
+      }
     }
-  }
+  },
+  "effortLevel": "medium",
+  "modelSettings": {
+    "claude-opus-5-5": {
+      "autoCompactWindow": "auto"
+    }
+  },
+  "plansDirectory": "./.claude/plans",
+  "theme": "auto"
 }
