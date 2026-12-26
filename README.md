@@ -39,19 +39,23 @@ Run `.\sync.ps1 <command>` on Windows and `./sync.sh <command>` in WSL or Linux.
 
 | Command | What it does |
 | --- | --- |
-| `status` (default) | Shows which layers this machine uses and whether each file is the `same`, `differs` or is `missing` here. Layers shown dimmed have no folder yet. |
+| `status` (default) | Shows which layers this machine uses and whether each file is the `same`, `differs` or is `missing` here. Layers shown dimmed have no folder yet. Without a command, the scripts show this plus a list of commands. |
 | `diff [path…]` | Shows what differs between this machine and the repo. Lines marked `+` are what this machine has. |
 | `pull [path…]` | Copies files from the repo onto this machine. |
 | `collect [path…]` | Copies this machine's files back into the repo, into the layer they came from. |
+| `check [path…]` | Shows whether the programs, files and Claude Code plugins the dotfiles need are here, and how to fix what's missing. It installs nothing. |
 
 Paths start from the home folder, e.g. `./sync.sh pull .config/git/config`. Leave the path
 out to cover every file.
 
-Two common tasks:
+Three common tasks:
 - **Changed a setting on one machine and want it everywhere:** run `collect`, check
   `git diff`, commit and push. Then `git pull` and `pull` on the other machines.
 - **Adding a new file:** copy it into the right layer at the same path it has under the home
   folder, then commit.
+- **A dotfile needs something new, such as a plugin:** add a line to `dependencies.conf`, then
+  commit. `check` marks Claude Code plugins that are switched on but not in that file as
+  `unlisted`, and `pull` tells you when something is missing.
 
 ## Setting up a new machine
 
@@ -71,16 +75,12 @@ Two common tasks:
    git clone git@github.com:jorqensen/dotfiles.git ~/dotfiles
    cd ~/dotfiles && ./sync.sh pull        # Windows: .\sync.ps1 pull
    ```
-4. Install the Claude Code plugins. This needs Claude Code installed and logged in. Installing
-   plugins changes `~/.claude/settings.json`, so the last line copies the repo's version back:
+4. Install what the dotfiles need. `check` lists anything missing and how to fix it. Follow the
+   fixes, log in to Claude Code before installing its plugins, and run `check` again until
+   everything is `ok`. Installing plugins changes `~/.claude/settings.json`, so the last line
+   copies the repo's version back:
    ```sh
-   claude plugin marketplace add jorqensen/skills
-   claude plugin marketplace add blader/humanizer
-   claude plugin marketplace add kaankiziltug/logo-design-skill
-   claude plugin install conventional-commits@jorqensen-skills
-   claude plugin install frontend-design@anthropic-plugin-directory
-   claude plugin install humanizer@humanizer
-   claude plugin install logo-design@logo-design-skill
+   ./sync.sh check                        # Windows: .\sync.ps1 check
    ./sync.sh pull .claude/settings.json   # Windows: .\sync.ps1 pull .claude/settings.json
    ```
 5. Check that it works. `ssh -T git@github.com` should greet you by username. Make a test
@@ -102,7 +102,7 @@ Two common tasks:
 
 ### Claude Code
 - Syncing skills, plugins and connectors from claude.ai is turned off, so every machine
-  loads only the plugins listed above.
+  loads only the plugins listed in `dependencies.conf`.
 - The `jorqensen-skills` and `humanizer` plugins update automatically. Plugins from outside
   Anthropic's own collection don't do that unless it's switched on, and `settings.json`
   switches it on for these two.
