@@ -22,7 +22,7 @@ function Format-Ansi([string]$Text, [string]$Code) {
 function Format-Tally([int]$N, [string]$Label, [string]$Code) {
   if ($N -gt 0) { Format-Ansi "$N $Label" $Code } else { Format-Ansi "$N $Label" '2' }
 }
-$stateColor = @{ same = '32'; differs = '33'; missing = '31'; ok = '32'; unlisted = '33' }
+$stateColor = @{ same = '32'; differs = '33'; missing = '31'; ok = '32' }
 
 # Every file in the active layers; a later layer overrides an earlier one.
 $src = [ordered]@{}
@@ -48,32 +48,16 @@ foreach ($rel in $sel) { if (-not $src.Contains($rel)) { throw "not in an active
 
 # What the selected dotfiles need, from dependencies.conf, and whether it is here.
 function Get-Dependency {
-  $pluginFile = Join-Path $homeDir '.claude/plugins/installed_plugins.json'
-  $installed = if (Test-Path $pluginFile) { Get-Content $pluginFile -Raw } else { '' }
-  $listed = @()
   foreach ($line in Get-Content (Join-Path $repo 'dependencies.conf')) {
     if ($line -match '^\s*(#|$)') { continue }
     $file, $type, $need, $fix = $line.Split([char[]]'|', 4) | ForEach-Object { $_.Trim() }
-    if ($type -eq 'plugin') { $listed += $need }
     if ($sel -notcontains $file) { continue }
     $ok = switch ($type) {
       'command' { [bool](Get-Command $need -CommandType Application, ExternalScript -ErrorAction SilentlyContinue) }
       'file'    { Test-Path (Join-Path $homeDir $need) }
-      'plugin'  { $installed.Contains("`"$need`":") }
       default   { throw "dependencies.conf: unknown type '$type' for $need" }
     }
     [pscustomobject]@{ State = if ($ok) { 'ok' } else { 'missing' }; Need = $need; File = $file; Fix = $fix }
-  }
-  # Plugins that are switched on here but have no line in dependencies.conf.
-  $settings = '.claude/settings.json'
-  $path = Join-Path $homeDir $settings
-  if ($sel -contains $settings -and (Test-Path $path)) {
-    [regex]::Matches((Get-Content $path -Raw), '"([^"\s]+@[^"\s]+)"\s*:\s*true') | ForEach-Object {
-      $name = $_.Groups[1].Value
-      if ($listed -notcontains $name) {
-        [pscustomobject]@{ State = 'unlisted'; Need = $name; File = $settings; Fix = 'add a line for it to dependencies.conf' }
-      }
-    }
   }
 }
 

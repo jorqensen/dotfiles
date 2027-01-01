@@ -3,34 +3,6 @@
   "syncClaudeAiPlugins": false,
   "model": "opus",
   "disableClaudeAiConnectors": true,
-  "enabledPlugins": {
-    "conventional-commits@jorqensen-skills": true,
-    "frontend-design@anthropic-plugin-directory": true,
-    "humanizer@humanizer": true,
-    "logo-design@logo-design-skill": true
-  },
-  "extraKnownMarketplaces": {
-    "jorqensen-skills": {
-      "source": {
-        "source": "github",
-        "repo": "jorqensen/skills"
-      },
-      "autoUpdate": true
-    },
-    "humanizer": {
-      "source": {
-        "source": "github",
-        "repo": "blader/humanizer"
-      },
-      "autoUpdate": true
-    },
-    "logo-design-skill": {
-      "source": {
-        "source": "github",
-        "repo": "kaankiziltug/logo-design-skill"
-      }
-    }
-  },
   "effortLevel": "medium",
   "modelSettings": {
     "claude-opus-5-5": {

@@ -49,32 +49,22 @@ done
 dep_state=() dep_need=() dep_file=() dep_fix=() dep_missing=0
 add_dep() { dep_state+=("$1"); dep_need+=("$2"); dep_file+=("$3"); dep_fix+=("$4"); }
 load_deps() {
-  local file type need fix state rel name
-  local settings=.claude/settings.json installed="$HOME/.claude/plugins/installed_plugins.json"
-  local -A picked=() listed=()
+  local file type need fix state rel
+  local -A picked=()
   for rel in "${sel[@]}"; do picked[$rel]=1; done
   while IFS='|' read -r file type need fix || [ -n "$file" ]; do
     read -r file <<< "$file"; read -r type <<< "$type"; read -r need <<< "$need"; read -r fix <<< "$fix"
     case "$file" in ''|'#'*) continue;; esac
-    [ "$type" != plugin ] || listed[$need]=1
     [ -n "${picked[$file]+x}" ] || continue
     state=missing
     case "$type" in
       command) if type -P "$need" >/dev/null; then state=ok; fi ;;
       file)    if [ -e "$HOME/$need" ]; then state=ok; fi ;;
-      plugin)  if grep -qsF "\"$need\":" "$installed"; then state=ok; fi ;;
       *) echo "dependencies.conf: unknown type '$type' for $need" >&2; exit 1 ;;
     esac
     [ $state = ok ] || dep_missing=$(( dep_missing + 1 ))
     add_dep "$state" "$need" "$file" "$fix"
   done < "$repo/dependencies.conf"
-  # Plugins that are switched on here but have no line in dependencies.conf.
-  if [ -n "${picked[$settings]+x}" ] && [ -f "$HOME/$settings" ]; then
-    while IFS= read -r name; do
-      name="${name#\"}"; name="${name%%\"*}"
-      [ -n "${listed[$name]+x}" ] || add_dep unlisted "$name" "$settings" "add a line for it to dependencies.conf"
-    done < <(grep -oE '"[^"[:space:]]+@[^"[:space:]]+"[[:space:]]*:[[:space:]]*true' "$HOME/$settings" || true)
-  fi
 }
 
 if [ "$cmd" = check ]; then
@@ -84,7 +74,7 @@ if [ "$cmd" = check ]; then
   printf "  %s%-8s %-*s  %s%s\n" "$bold" State "$w" Needs For "$off"
   for i in "${!dep_need[@]}"; do
     state="${dep_state[$i]}"
-    case "$state" in ok) color=$green;; unlisted) color=$yellow;; *) color=$red;; esac
+    case "$state" in ok) color=$green;; *) color=$red;; esac
     printf "  %s%-8s%s %-*s  %s%s%s\n" "$color" "$state" "$off" "$w" "${dep_need[$i]}" "$dim" "${dep_file[$i]}" "$off"
     [ "$state" = ok ] || echo "           fix: ${dep_fix[$i]}"
   done
