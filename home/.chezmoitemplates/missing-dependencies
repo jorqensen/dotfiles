@@ -1,7 +1,9 @@
 {{- /* One echo line per missing dependency, valid in both sh and PowerShell. Empty when nothing is missing. */ -}}
 {{- range .dependencies -}}
 {{-   $need := "" -}}
-{{-   if hasKey . "command" -}}
+{{-   if and (hasKey . "os") (ne (get . "os") $.chezmoi.os) -}}
+{{-     continue -}}
+{{-   else if hasKey . "command" -}}
 {{-     if not (lookPath .command) }}{{ $need = .command }}{{ end -}}
 {{-   else if not (stat (joinPath $.chezmoi.homeDir .file)) -}}
 {{-     $need = .file -}}

@@ -1,8 +1,8 @@
 # dotfiles
 
-My config for Git, SSH, Starship, Claude Code and OpenCode on Windows and WSL, managed with
-[chezmoi](https://chezmoi.io). My SSH key and SSH config stay in 1Password, and chezmoi fetches
-them when it runs.
+My config for Git, SSH, Starship, Claude Code and OpenCode on Windows and WSL, plus fish on WSL,
+managed with [chezmoi](https://chezmoi.io). My SSH key and SSH config stay in 1Password, and
+chezmoi fetches them when it runs.
 
 Feel free to copy anything useful. Don't apply the whole repo as is, though: it needs my
 1Password vault and sets up Git with my name and email.
