@@ -10,7 +10,7 @@ ends up in the home folder is in `home/`. chezmoi uses its own file names:
 
 | Name | Meaning |
 | --- | --- |
-| `dot_config` | `.config` |
+| `dot_claude` | `.claude` |
 | `private_` | only you can access it (no effect on Windows) |
 | `.tmpl` | a template, filled in on each machine |
 
