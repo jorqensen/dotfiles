@@ -1,1 +1,2 @@
-{{- if ne .chezmoi.os "windows" }}{{ template "missing-dependencies" . }}{{ end -}}
+{{- if ne .chezmoi.os "windows" }}{{ with includeTemplate "missing-dependencies" . }}#!/bin/sh
+{{ . }}{{ end }}{{ end -}}
