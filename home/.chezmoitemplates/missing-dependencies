@@ -1,4 +1,6 @@
-{{- /* One echo line per missing dependency, valid in both sh and PowerShell. Empty when nothing is missing. */ -}}
+{{- /* Echo lines listing what is missing, valid in both sh and PowerShell. Empty when nothing is missing. */ -}}
+{{- $missing := list -}}
+{{- $width := 0 -}}
 {{- range .dependencies -}}
 {{-   $need := "" -}}
 {{-   if and (hasKey . "os") (ne (get . "os") $.chezmoi.os) -}}
@@ -6,9 +8,17 @@
 {{-   else if hasKey . "command" -}}
 {{-     if not (lookPath .command) }}{{ $need = .command }}{{ end -}}
 {{-   else if not (stat (joinPath $.chezmoi.homeDir .file)) -}}
-{{-     $need = .file -}}
+{{-     $need = .file | dir | base -}}
 {{-   end -}}
-{{-   if $need }}echo 'missing: {{ $need }}'
-echo '    fix: {{ .fix }}'
-{{ end -}}
+{{-   if $need -}}
+{{-     $missing = append $missing (dict "name" $need "fix" .fix) -}}
+{{-     $width = max $width (len $need) | int -}}
+{{-   end -}}
+{{- end -}}
+{{- if $missing -}}
+echo ''
+echo '{{ "\x1b[1m" }}Missing dependencies ({{ len $missing }}){{ "\x1b[0m" }}'
+{{   range $missing -}}
+echo '  {{ "\x1b[33m" }}{{ printf "%-*s" $width .name }}{{ "\x1b[0m" }}  {{ .fix }}'
+{{   end -}}
 {{- end -}}

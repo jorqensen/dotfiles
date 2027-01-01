@@ -8,3 +8,8 @@
 [onepassword]
     command = "op.exe"
 {{- end }}
+
+# Hide Git's download output. Errors still show.
+[update]
+    command = "git"
+    args = ["pull", "--quiet", "--autostash", "--rebase"]

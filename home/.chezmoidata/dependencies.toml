@@ -1,63 +1,64 @@
 # What the dotfiles need to work. `chezmoi apply` reports what is missing; it installs nothing.
-# command = on PATH, file = relative to the home folder.
+# command = on PATH, file = relative to the home folder (listed by its folder name).
+# fix = where to get it, or the command that installs it.
 # os = only check on this system ("linux" includes WSL). Leave it out to check everywhere.
 
 [[dependencies]]
 command = "starship"
-fix = "install Starship: https://starship.rs"
+fix = "https://starship.rs"
 
 [[dependencies]]
 command = "claude"
-fix = "install Claude Code: https://code.claude.com"
+fix = "https://code.claude.com"
 
 [[dependencies]]
 command = "npx"
-fix = "install Node.js: https://nodejs.org"
+fix = "https://nodejs.org"
 
 [[dependencies]]
 command = "fish"
 os = "linux"
-fix = "install fish: https://fishshell.com"
+fix = "https://fishshell.com"
 
 [[dependencies]]
 command = "zoxide"
 os = "linux"
-fix = "install zoxide: https://github.com/ajeetdsouza/zoxide"
+fix = "https://github.com/ajeetdsouza/zoxide"
 
 [[dependencies]]
 command = "eza"
 os = "linux"
-fix = "install eza: https://github.com/eza-community/eza"
+fix = "https://github.com/eza-community/eza"
 
 [[dependencies]]
 command = "bat"
 os = "linux"
-fix = "install bat: https://github.com/sharkdp/bat"
+fix = "https://github.com/sharkdp/bat"
 
 [[dependencies]]
 command = "micro"
 os = "linux"
-fix = "install micro: https://micro-editor.github.io"
+fix = "https://micro-editor.github.io"
 
 [[dependencies]]
 command = "fzf"
 os = "linux"
-fix = "install fzf: https://github.com/junegunn/fzf"
+fix = "https://github.com/junegunn/fzf"
 
 [[dependencies]]
 command = "lazygit"
 os = "linux"
-fix = "install lazygit: https://github.com/jesseduffield/lazygit"
+fix = "https://github.com/jesseduffield/lazygit"
 
 [[dependencies]]
 command = "lazydocker"
 os = "linux"
-fix = "install lazydocker: https://github.com/jesseduffield/lazydocker"
+fix = "https://github.com/jesseduffield/lazydocker"
 
 [[dependencies]]
 command = "vp"
 os = "linux"
-fix = "install Vite-Plus: https://viteplus.dev"
+fix = "https://viteplus.dev"
 
 [[dependencies]]
 file = ".claude/skills/conventional-commits/SKILL.md"
