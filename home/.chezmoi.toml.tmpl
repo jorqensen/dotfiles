@@ -1,0 +1,10 @@
+{{- /* Generates ~/.config/chezmoi/chezmoi.toml. After changing this, run `chezmoi init`. */ -}}
+{{- $isWSL := and (eq .chezmoi.os "linux") (.chezmoi.kernel.osrelease | lower | contains "microsoft") -}}
+[data]
+    isWSL = {{ $isWSL }}
+{{- if $isWSL }}
+
+# Use the Windows 1Password CLI, which unlocks through the Windows app.
+[onepassword]
+    command = "op.exe"
+{{- end }}

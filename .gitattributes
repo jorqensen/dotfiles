@@ -2,6 +2,6 @@
 * text=auto eol=lf
 
 # Syntax highlighting on GitHub for files whose name doesn't give the language away.
-**/.config/git/config*      linguist-language=Git-Config
-**/.config/git/ignore       linguist-language=Ignore-List
-**/.ssh/allowed_signers     linguist-language=Text
+**/dot_config/git/config*               linguist-language=Git-Config
+**/dot_config/git/ignore                linguist-language=Ignore-List
+**/private_dot_ssh/allowed_signers      linguist-language=Text
