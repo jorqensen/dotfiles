@@ -3,6 +3,10 @@
   "syncClaudeAiPlugins": false,
   "model": "opus",
   "disableClaudeAiConnectors": true,
+  "attribution": {
+    "commit": "",
+    "pr": ""
+  },
   "effortLevel": "medium",
   "modelSettings": {
     "claude-opus-5-5": {
