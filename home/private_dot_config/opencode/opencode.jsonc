@@ -1,0 +1,18 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "plugins": ["@jorqensen/opencode-claude-usage@latest"],
+  // Formats edited files with the project's formatter, or an installed one such as gofmt.
+  "formatter": true,
+  "agents": {
+    "explore": { "model": "claude-agent/sonnet" }
+  },
+  "permissions": [
+    { "action": "shell", "resource": "git push *", "effect": "ask" },
+    // These can print the SSH private key or overwrite local files.
+    { "action": "shell", "resource": "chezmoi apply *", "effect": "ask" },
+    { "action": "shell", "resource": "chezmoi update *", "effect": "ask" },
+    { "action": "shell", "resource": "chezmoi diff *", "effect": "ask" },
+    { "action": "shell", "resource": "chezmoi cat *", "effect": "ask" },
+    { "action": "read", "resource": "~/.ssh/*", "effect": "deny" }
+  ]
+}
